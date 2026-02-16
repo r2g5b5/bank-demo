@@ -16,19 +16,15 @@ import java.util.UUID;
 public class CorrelationFilter implements Filter {
 
     @Override
-    public void doFilter(
-            ServletRequest request,
-            ServletResponse response,
-            FilterChain chain)
-            throws IOException, ServletException {
-
-        String correlationId = UUID.randomUUID().toString();
-
-        MDC.put("correlationId", correlationId);
-
-        chain.doFilter(request, response);
-
-        MDC.clear();
+    public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
+        try {
+            MDC.put("correlationId", UUID.randomUUID().toString());
+            chain.doFilter(request, response);
+        } finally {
+            MDC.clear();
+        }
     }
 }
+
+
 

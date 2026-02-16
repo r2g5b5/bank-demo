@@ -9,7 +9,5 @@ public class TestController {
     @GetMapping("/test/{code}")
     public String test(@PathVariable String code) {
         return "OK " + code;
-
     }
-
 }

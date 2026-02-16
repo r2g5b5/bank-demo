@@ -1,0 +1,26 @@
+resilience4j:
+  circuitbreaker:
+    instances:
+      default:
+        slidingWindowSize: 10
+        failureRateThreshold: 50
+
+retry:
+  instances:
+    default:
+      maxAttempts: 3
+      waitDuration: 2s
+
+ratelimiter:
+  instances:
+    default:
+      limitForPeriod: 10
+      limitRefreshPeriod: 1s
+
+services:
+  sabteAhval:
+    url: http://localhost:8082
+  bankAccount:
+    url: http://localhost:8083
+  customerProfile:
+    url: http://localhost:8084
